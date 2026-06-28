@@ -730,6 +730,24 @@ MAV_RESULT GCS_MAVLINK_Plane::handle_command_int_packet(const mavlink_command_in
 {
     switch(packet.command) {
 
+    // Hüseyin
+     case MAV_CMD_USER_1:
+    {
+        printf("paket geldi %d, %d",packet.x,packet.y);
+        plane.mode_berkant.Target_location = Location(packet.x, packet.y, plane.mode_berkant.height * 100, Location::AltFrame::ABOVE_HOME);
+        plane.mode_berkant.pointSet = true;
+        /// Missonı tammamen sil
+        // ve hedef noktayı yaz
+        plane.mission.clear();
+        AP_Mission::Mission_Command t;
+        t.id = MAV_CMD_NAV_WAYPOINT;
+        t.index = 0;
+        t.content.location = plane.mode_berkant.Target_location;
+        plane.mission.add_cmd(t);
+
+        return MAV_RESULT_ACCEPTED;
+    }
+
     case MAV_CMD_DO_AUTOTUNE_ENABLE:
         return handle_MAV_CMD_DO_AUTOTUNE_ENABLE(packet);
 
