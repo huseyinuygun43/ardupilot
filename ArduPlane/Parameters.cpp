@@ -6,7 +6,7 @@
  *  ArduPlane parameter definitions
  *
  */
-
+// Hüseyin MainGroup
 const AP_Param::Info Plane::var_info[] = {
     // @Param: FORMAT_VERSION
     // @DisplayName: Eeprom format version number
@@ -986,6 +986,12 @@ const AP_Param::Info Plane::var_info[] = {
     // @Path: ../libraries/GCS_MAVLink/GCS.cpp
     GOBJECT(_gcs,           "MAV",  GCS),
 #endif
+
+// Hüseyin  
+// Plane classının içindeki değişken,
+// Main group adı,
+// kullandığın classın adı,
+    GOBJECT(mode_berkant, "Berk_", ModeBerkant),
 
     AP_VAREND
 };

@@ -370,7 +370,7 @@ public:
         k_param_quicktune,
         k_param_mode_autoland,
         k_param__gcs,
-
+        k_param_mode_berkant,
     };
 
     AP_Int16 format_version;
