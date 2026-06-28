@@ -14,6 +14,9 @@
 #include <AP_GPS/AP_GPS.h>
 #include <AP_SerialManager/AP_SerialManager.h>
 #include <AP_Scheduler/AP_Scheduler.h>
+#include "MyFirstSketch.h"
+
+
 
 void setup(); //this for setup
 void loop(); //this continuos for get gps raw
@@ -45,12 +48,15 @@ AP_Logger logger;
 //created object of gps and serial_manager
 static AP_GPS gps;
 static AP_SerialManager serial_manager;
+static MyFirstSketch number;
 
 // Called once at boot.
 void setup()
 {
     hal.console->printf("MyFirstSketch starting\n");
 
+    
+    
     #if AP_SIM_ENABLED
     sitl.init();
     #endif
@@ -59,6 +65,8 @@ void setup()
 
     serial_manager.init();
     gps.init();
+
+    hal.scheduler->register_timer_process(FUNCTOR_BIND(&number, &MyFirstSketch::timer_callback, void));
 }
 
 void print_latlon(AP_HAL::BetterStream *s, int32_t lat_or_lon);
@@ -113,7 +121,7 @@ void loop()
                             (long unsigned int)gps.time_week_ms(),
                             unsigned(gps.status()));
     }
-
+    hal.console->printf("counter=%u\n",number.counter);
     hal.scheduler->delay(1000);
 }
 
