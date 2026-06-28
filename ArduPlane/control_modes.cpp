@@ -28,6 +28,12 @@ Mode *Plane::mode_from_mode_num(const enum Mode::Number num)
     case Mode::Number::FLY_BY_WIRE_B:
         ret = &mode_fbwb;
         break;
+        //Hüseyin
+    case Mode::Number::FLY_BY_BERKANT:
+        ret = &mode_berkant;
+        
+        gcs().send_text(MAV_SEVERITY_INFO, "Changed Mode To BERKANT");
+        break;
     case Mode::Number::CRUISE:
         ret = &mode_cruise;
         break;
