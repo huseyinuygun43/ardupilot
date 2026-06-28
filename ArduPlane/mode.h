@@ -70,6 +70,8 @@ public:
 #if MODE_AUTOLAND_ENABLED
         AUTOLAND      = 26,
 #endif
+        // Hüseyin
+        FLY_BY_BERKANT = 27,
 
     // Mode number 30 reserved for "offboard" for external/lua control.
     };
@@ -1070,6 +1072,45 @@ protected:
     void restore_mode(const char *reason, ModeReason modereason);
 
     bool _enter() override;
+};
+
+// Hüseyin
+class ModeBerkant : public Mode
+{
+public:
+    enum class Control_state {
+        configure_waypoint,
+        go_to_waypoint,
+        get_ready_to_die,
+        dive_waypoint,
+        un_dive_waypoint,
+        return_home
+    };
+    Control_state current_state;
+    Location Target_location;
+    AP_Int16 height;
+    AP_Int16 dive_angle;
+    bool pointSet = false;
+    friend class Plane;
+
+    ModeBerkant();
+    Number mode_number() const override { return Number::FLY_BY_BERKANT; }
+    const char *name() const override { return "BERK"; }
+    const char *name4() const override { return "BERK"; }
+
+    // methods that affect movement of the vehicle in this mode
+    void update() override;
+
+    bool does_auto_navigation() const override { return true; }
+    bool does_auto_throttle() const override { return true; }
+
+    void run() override;
+
+    static const struct AP_Param::GroupInfo var_info[];
+
+protected:
+    bool _enter() override;
+    void _exit() override;
 };
 
 #endif
